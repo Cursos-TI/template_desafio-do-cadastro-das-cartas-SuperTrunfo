@@ -17,7 +17,9 @@ int main () {
   ; // ESPECIFICADOR DE FORMATO UTILIZADO %d
 
   float areaKm2Carta1, areaKm2Carta2,
-  pibCidadeCarta1, pibCidadeCarta2
+    pibCidadeCarta1, pibCidadeCarta2,
+    densidadePcarta1, densidadePcarta2,
+    pibPerCaptaCarta1, pibPerCaptaCarta2
   ; // ESPECIFICADOR DE FORMATO UTILIZADO %f
 
   // printf("\n"); APENAS PARA SALTOS DE LINHA
@@ -57,6 +59,10 @@ int main () {
 
   printf("\n");
 
+  // SEÇÃO RESPONSÁVEL POR CALCULAR O VALOR DA DENSIDADE POPULACIONAL E PIB PERCAPTA
+  densidadePcarta1 = (float) populacaoCarta1 / areaKm2Carta1;
+  pibPerCaptaCarta1 = (float) pibCidadeCarta1 / populacaoCarta1;
+
   // SEÇÃO DA SEGUNDA ETAPA DE ENTRADA DOS DADOS
 
   printf("Prossiga com o cadastro da próxima carta...\n");
@@ -91,6 +97,10 @@ int main () {
 
   printf("\n");
 
+  // SEÇÃO RESPONSÁVEL POR CALCULAR O VALOR DA DENSIDADE POPULACIONAL E PIB PERCAPTA
+  densidadePcarta2 = (float) populacaoCarta2 / areaKm2Carta2;
+  pibPerCaptaCarta2 = (float) pibCidadeCarta2 / populacaoCarta2;
+
   // SEÇÃO PARA EXIBIÇÃO DOS DADOS DA CIDADE
 
   // EXIBE OS DADOS DA PRIMEIRA CARTA CADASTRADA
@@ -105,6 +115,8 @@ int main () {
   printf("Área: %.2f km²\n", areaKm2Carta1);
   printf("PIB: %.2f bilhões de reais\n", pibCidadeCarta1);
   printf("Numero de pontos turísticos: %d\n", pontosTuristicosCarta1);
+  printf("Densidade Populacional: %.2f hab/km²\n", densidadePcarta1);
+  printf("PIB per Capita: %.2f reais\n", pibPerCaptaCarta1);
 
   printf("\n");
 
@@ -120,6 +132,8 @@ int main () {
   printf("Área: %.2f km²\n", areaKm2Carta2);
   printf("PIB: %.2f bilhões de reais\n", pibCidadeCarta2);
   printf("Numero de pontos turísticos: %d\n", pontosTuristicosCarta2);
+  printf("Densidade Populacional: %.2f hab/km²\n", densidadePcarta2);
+  printf("PIB per Capita: %.2f reais\n", pibPerCaptaCarta2);
 
   return 0;
 }
