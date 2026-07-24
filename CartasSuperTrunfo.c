@@ -16,10 +16,12 @@ int main () {
   pontosTuristicosCarta1, pontosTuristicosCarta2
   ; // ESPECIFICADOR DE FORMATO UTILIZADO %d
 
+  unsigned long long int pibCidadeCarta1, pibCidadeCarta2; // ESPECIFICADOR DE FORMATO UTILIZADO %llu
+
   float areaKm2Carta1, areaKm2Carta2,
-    pibCidadeCarta1, pibCidadeCarta2,
     densidadePcarta1, densidadePcarta2,
-    pibPerCaptaCarta1, pibPerCaptaCarta2
+    pibPerCaptaCarta1, pibPerCaptaCarta2,
+    superPoderCarta1, superPoderCarta2
   ; // ESPECIFICADOR DE FORMATO UTILIZADO %f
 
   // printf("\n"); APENAS PARA SALTOS DE LINHA
@@ -52,16 +54,19 @@ int main () {
   scanf("%f", &areaKm2Carta1);
 
   printf("Informe o PIB da cidade: ");
-  scanf("%f", &pibCidadeCarta1);
+  scanf("%llu", &pibCidadeCarta1);
 
   printf("Informe a quantidade de pontos turísticos que essa cidade possui: ");
   scanf("%d", &pontosTuristicosCarta1);
 
   printf("\n");
 
-  // SEÇÃO RESPONSÁVEL POR CALCULAR O VALOR DA DENSIDADE POPULACIONAL E PIB PERCAPTA
+  // SEÇÃO RESPONSÁVEL POR CALCULAR O VALOR DA DENSIDADE POPULACIONAL, PIB PERCAPTA E SUPERPODER
   densidadePcarta1 = (float) populacaoCarta1 / areaKm2Carta1;
+
   pibPerCaptaCarta1 = (float) pibCidadeCarta1 / populacaoCarta1;
+
+  superPoderCarta1 = (float) populacaoCarta1 + areaKm2Carta1 + pibCidadeCarta1 + pontosTuristicosCarta1 + pibPerCaptaCarta1 + (1 / densidadePcarta1);
 
   // SEÇÃO DA SEGUNDA ETAPA DE ENTRADA DOS DADOS
 
@@ -90,16 +95,19 @@ int main () {
   scanf("%f", &areaKm2Carta2);
 
   printf("Informe o PIB da cidade: ");
-  scanf("%f", &pibCidadeCarta2);
+  scanf("%llu", &pibCidadeCarta2);
 
   printf("Informe a quantidade de pontos turísticos que essa cidade possui: ");
   scanf("%d", &pontosTuristicosCarta2);
 
   printf("\n");
 
-  // SEÇÃO RESPONSÁVEL POR CALCULAR O VALOR DA DENSIDADE POPULACIONAL E PIB PERCAPTA
+  // SEÇÃO RESPONSÁVEL POR CALCULAR O VALOR DA DENSIDADE POPULACIONAL, PIB PERCAPTA E SUPER PODER
   densidadePcarta2 = (float) populacaoCarta2 / areaKm2Carta2;
+
   pibPerCaptaCarta2 = (float) pibCidadeCarta2 / populacaoCarta2;
+
+  superPoderCarta2 = (float) populacaoCarta2 + areaKm2Carta2 + pibCidadeCarta2 + pontosTuristicosCarta2 + pibPerCaptaCarta2 + (1 / densidadePcarta1);
 
   // SEÇÃO PARA EXIBIÇÃO DOS DADOS DA CIDADE
 
@@ -113,10 +121,11 @@ int main () {
   printf("Nome da cidade: %s\n", cidadeCarta1);
   printf("Populacao: %d\n", populacaoCarta1);
   printf("Área: %.2f km²\n", areaKm2Carta1);
-  printf("PIB: %.2f bilhões de reais\n", pibCidadeCarta1);
+  printf("PIB: %llu bilhões de reais\n", pibCidadeCarta1);
   printf("Numero de pontos turísticos: %d\n", pontosTuristicosCarta1);
   printf("Densidade Populacional: %.2f hab/km²\n", densidadePcarta1);
   printf("PIB per Capita: %.2f reais\n", pibPerCaptaCarta1);
+  printf("Super poder da carta: %.2f\n", superPoderCarta1);
 
   printf("\n");
 
@@ -130,10 +139,30 @@ int main () {
   printf("Nome da cidade: %s\n", cidadeCarta2);
   printf("Populacao: %d\n", populacaoCarta2);
   printf("Área: %.2f km²\n", areaKm2Carta2);
-  printf("PIB: %.2f bilhões de reais\n", pibCidadeCarta2);
+  printf("PIB: %llu bilhões de reais\n", pibCidadeCarta2);
   printf("Numero de pontos turísticos: %d\n", pontosTuristicosCarta2);
   printf("Densidade Populacional: %.2f hab/km²\n", densidadePcarta2);
   printf("PIB per Capita: %.2f reais\n", pibPerCaptaCarta2);
+  printf("Super poder da carta: %.2f\n", superPoderCarta2);
+
+  // SEÇÃO RESPONSÁVEL PELA EXIBIÇÃO DO COMPARATIVO ENTRE AS CARTAS
+  printf("Comparacao de Cartas:");
+
+  printf("\n");
+
+  printf("Populacao: Carta 1 venceu (%d)\n", populacaoCarta1 > populacaoCarta2);
+
+  printf("area: Carta 1 venceu (%d)\n", areaKm2Carta1 > areaKm2Carta2);
+
+  printf("PIB: Carta 1 venceu (%d)\n", pibCidadeCarta1 > pibCidadeCarta2);
+
+  printf("Pontos Turisticos: Carta 1 venceu (%d)\n", pontosTuristicosCarta1 > pontosTuristicosCarta2);
+
+  printf("Densidade Populacional: Carta 2 venceu (%d)\n", densidadePcarta1 < densidadePcarta2);
+
+  printf("PIB per Capita: Carta 1 venceu (%d)\n", pibPerCaptaCarta1 > pibPerCaptaCarta2);
+
+  printf("Super Poder: Carta 1 venceu (%d)\n", superPoderCarta1 > superPoderCarta2);
 
   return 0;
 }
